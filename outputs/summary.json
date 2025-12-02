@@ -1,0 +1,10 @@
+{
+  "total_messages": 2245,
+  "unique_employees": 217,
+  "sentiment_counts": {
+    "Positive": 1306,
+    "Neutral": 796,
+    "Negative": 143
+  },
+  "flight_risk_count": 3
+}

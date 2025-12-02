@@ -1,0 +1,5 @@
+﻿vaderSentiment
+scikit-learn
+pandas
+matplotlib
+joblib

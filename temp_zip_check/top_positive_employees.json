@@ -1,0 +1,352 @@
+{
+  "2000-01": [
+    {
+      "from": "",
+      "monthly_score": 24
+    },
+    {
+      "from": "bobette.riner@ipgdirect.com",
+      "monthly_score": 10
+    },
+    {
+      "from": "johnny.palmer@enron.com",
+      "monthly_score": 7
+    }
+  ],
+  "2010-01": [
+    {
+      "from": "kayne.coulter@enron.com",
+      "monthly_score": 11
+    },
+    {
+      "from": "eric.bass@enron.com",
+      "monthly_score": 9
+    },
+    {
+      "from": "lydia.delgado@enron.com",
+      "monthly_score": 6
+    }
+  ],
+  "2010-02": [
+    {
+      "from": "john.arnold@enron.com",
+      "monthly_score": 9
+    },
+    {
+      "from": "bobette.riner@ipgdirect.com",
+      "monthly_score": 6
+    },
+    {
+      "from": "don.baughman@enron.com",
+      "monthly_score": 5
+    }
+  ],
+  "2010-03": [
+    {
+      "from": "eric.bass@enron.com",
+      "monthly_score": 6
+    },
+    {
+      "from": "john.arnold@enron.com",
+      "monthly_score": 6
+    },
+    {
+      "from": "sally.beck@enron.com",
+      "monthly_score": 6
+    }
+  ],
+  "2010-04": [
+    {
+      "from": "don.baughman@enron.com",
+      "monthly_score": 7
+    },
+    {
+      "from": "lydia.delgado@enron.com",
+      "monthly_score": 6
+    },
+    {
+      "from": "patti.thompson@enron.com",
+      "monthly_score": 6
+    }
+  ],
+  "2010-05": [
+    {
+      "from": "don.baughman@enron.com",
+      "monthly_score": 13
+    },
+    {
+      "from": "patti.thompson@enron.com",
+      "monthly_score": 6
+    },
+    {
+      "from": "eric.bass@enron.com",
+      "monthly_score": 5
+    }
+  ],
+  "2010-06": [
+    {
+      "from": "don.baughman@enron.com",
+      "monthly_score": 10
+    },
+    {
+      "from": "john.arnold@enron.com",
+      "monthly_score": 7
+    },
+    {
+      "from": "johnny.palmer@enron.com",
+      "monthly_score": 7
+    }
+  ],
+  "2010-07": [
+    {
+      "from": "eric.bass@enron.com",
+      "monthly_score": 11
+    },
+    {
+      "from": "lydia.delgado@enron.com",
+      "monthly_score": 7
+    },
+    {
+      "from": "bobette.riner@ipgdirect.com",
+      "monthly_score": 5
+    }
+  ],
+  "2010-08": [
+    {
+      "from": "sally.beck@enron.com",
+      "monthly_score": 11
+    },
+    {
+      "from": "rhonda.denton@enron.com",
+      "monthly_score": 7
+    },
+    {
+      "from": "john.arnold@enron.com",
+      "monthly_score": 5
+    }
+  ],
+  "2010-09": [
+    {
+      "from": "eric.bass@enron.com",
+      "monthly_score": 8
+    },
+    {
+      "from": "patti.thompson@enron.com",
+      "monthly_score": 7
+    },
+    {
+      "from": "bobette.riner@ipgdirect.com",
+      "monthly_score": 6
+    }
+  ],
+  "2010-10": [
+    {
+      "from": "johnny.palmer@enron.com",
+      "monthly_score": 10
+    },
+    {
+      "from": "lydia.delgado@enron.com",
+      "monthly_score": 8
+    },
+    {
+      "from": "patti.thompson@enron.com",
+      "monthly_score": 8
+    }
+  ],
+  "2010-11": [
+    {
+      "from": "bobette.riner@ipgdirect.com",
+      "monthly_score": 6
+    },
+    {
+      "from": "john.arnold@enron.com",
+      "monthly_score": 6
+    },
+    {
+      "from": "eric.bass@enron.com",
+      "monthly_score": 5
+    }
+  ],
+  "2010-12": [
+    {
+      "from": "john.arnold@enron.com",
+      "monthly_score": 9
+    },
+    {
+      "from": "lydia.delgado@enron.com",
+      "monthly_score": 7
+    },
+    {
+      "from": "sally.beck@enron.com",
+      "monthly_score": 5
+    }
+  ],
+  "2011-01": [
+    {
+      "from": "bobette.riner@ipgdirect.com",
+      "monthly_score": 7
+    },
+    {
+      "from": "johnny.palmer@enron.com",
+      "monthly_score": 7
+    },
+    {
+      "from": "eric.bass@enron.com",
+      "monthly_score": 5
+    }
+  ],
+  "2011-02": [
+    {
+      "from": "lydia.delgado@enron.com",
+      "monthly_score": 12
+    },
+    {
+      "from": "john.arnold@enron.com",
+      "monthly_score": 9
+    },
+    {
+      "from": "johnny.palmer@enron.com",
+      "monthly_score": 5
+    }
+  ],
+  "2011-03": [
+    {
+      "from": "rhonda.denton@enron.com",
+      "monthly_score": 10
+    },
+    {
+      "from": "patti.thompson@enron.com",
+      "monthly_score": 9
+    },
+    {
+      "from": "bobette.riner@ipgdirect.com",
+      "monthly_score": 7
+    }
+  ],
+  "2011-04": [
+    {
+      "from": "bobette.riner@ipgdirect.com",
+      "monthly_score": 8
+    },
+    {
+      "from": "lydia.delgado@enron.com",
+      "monthly_score": 8
+    },
+    {
+      "from": "patti.thompson@enron.com",
+      "monthly_score": 5
+    }
+  ],
+  "2011-05": [
+    {
+      "from": "lydia.delgado@enron.com",
+      "monthly_score": 12
+    },
+    {
+      "from": "don.baughman@enron.com",
+      "monthly_score": 8
+    },
+    {
+      "from": "eric.bass@enron.com",
+      "monthly_score": 6
+    }
+  ],
+  "2011-06": [
+    {
+      "from": "eric.bass@enron.com",
+      "monthly_score": 12
+    },
+    {
+      "from": "johnny.palmer@enron.com",
+      "monthly_score": 7
+    },
+    {
+      "from": "rhonda.denton@enron.com",
+      "monthly_score": 5
+    }
+  ],
+  "2011-07": [
+    {
+      "from": "patti.thompson@enron.com",
+      "monthly_score": 11
+    },
+    {
+      "from": "sally.beck@enron.com",
+      "monthly_score": 4
+    },
+    {
+      "from": "eric.bass@enron.com",
+      "monthly_score": 3
+    }
+  ],
+  "2011-08": [
+    {
+      "from": "lydia.delgado@enron.com",
+      "monthly_score": 8
+    },
+    {
+      "from": "johnny.palmer@enron.com",
+      "monthly_score": 6
+    },
+    {
+      "from": "patti.thompson@enron.com",
+      "monthly_score": 6
+    }
+  ],
+  "2011-09": [
+    {
+      "from": "don.baughman@enron.com",
+      "monthly_score": 7
+    },
+    {
+      "from": "kayne.coulter@enron.com",
+      "monthly_score": 6
+    },
+    {
+      "from": "rhonda.denton@enron.com",
+      "monthly_score": 6
+    }
+  ],
+  "2011-10": [
+    {
+      "from": "john.arnold@enron.com",
+      "monthly_score": 9
+    },
+    {
+      "from": "lydia.delgado@enron.com",
+      "monthly_score": 8
+    },
+    {
+      "from": "kayne.coulter@enron.com",
+      "monthly_score": 7
+    }
+  ],
+  "2011-11": [
+    {
+      "from": "kayne.coulter@enron.com",
+      "monthly_score": 9
+    },
+    {
+      "from": "bobette.riner@ipgdirect.com",
+      "monthly_score": 7
+    },
+    {
+      "from": "john.arnold@enron.com",
+      "monthly_score": 6
+    }
+  ],
+  "2011-12": [
+    {
+      "from": "eric.bass@enron.com",
+      "monthly_score": 9
+    },
+    {
+      "from": "patti.thompson@enron.com",
+      "monthly_score": 9
+    },
+    {
+      "from": "kayne.coulter@enron.com",
+      "monthly_score": 6
+    }
+  ]
+}
