@@ -1,4 +1,4 @@
-sentiment,count
+vader_sentiment,count
 Positive,1306
 Neutral,796
 Negative,143

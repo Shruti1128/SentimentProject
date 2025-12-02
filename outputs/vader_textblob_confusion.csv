@@ -1,0 +1,4 @@
+vader_sentiment,Negative,Neutral,Positive
+Negative,41,56,46
+Neutral,79,592,125
+Positive,102,353,851
