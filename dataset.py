@@ -1,22 +1,14 @@
-#!/usr/bin/env python3
-# dataset.py  (cleaning script)
-# Place this file in the project root (same level as the data/ folder).
-# Run: python dataset.py
-#
-# Produces: data/clean_test.csv
-
 import re
 import csv
 from pathlib import Path
 
 ROOT = Path('.')
-RAW = ROOT / 'data' / 'test.csv'        # input - make sure your raw file is named test.csv
-OUT = ROOT / 'data' / 'clean_test.csv'  # output cleaned file
+RAW = ROOT / 'data' / 'test.csv'       
+OUT = ROOT / 'data' / 'clean_test.csv'  
 
 if not RAW.exists():
     raise SystemExit(f"Input file not found: {RAW}. Put the original raw CSV at this path.")
 
-# Regexes to detect date and email tokens
 date_email_re = re.compile(r',\s*(\d{1,2}[/-]\d{1,2}[/-]\d{2,4})\s*,\s*([^,\s]+@[^,\s]+)\s*$')
 loose_date_email_re = re.compile(r'(\d{1,2}[/-]\d{1,2}[/-]\d{2,4}).*?([^@\s,]+@[^@\s,]+)')
 email_re = re.compile(r'[^@\s,]+@[^@\s,]+\.[^@\s,]+')
@@ -52,49 +44,41 @@ if raw_lines is None:
 
 lines = [clean_line_artifacts(l) for l in raw_lines]
 
-# Step 1: break into record blocks using heuristics
 records = []
 buffer = []
 
 for ln in lines:
     stripped = ln.strip()
-    # treat obvious separator lines as boundaries
+ 
     if stripped and all(ch in '*~-_' or ch.isspace() for ch in stripped):
         if buffer:
             records.append('\n'.join(buffer))
             buffer = []
         continue
 
-    # If the line ends with ",<date>,<email>" it's likely end of a record
     if date_email_re.search(ln):
         buffer.append(ln)
         records.append('\n'.join(buffer))
         buffer = []
         continue
 
-    # Looser: if it contains both a date-like token and an email, consider it an end
     if loose_date_email_re.search(ln):
         buffer.append(ln)
         records.append('\n'.join(buffer))
         buffer = []
         continue
 
-    # Otherwise accumulate
     buffer.append(ln)
 
-# flush last buffer
 if buffer:
     records.append('\n'.join(buffer))
     buffer = []
 
 print(f"Detected {len(records)} record blocks (best-effort parsing).")
 
-# Step 2: parse each record block into subject, body, date, from
 out_rows = []
 for rec in records:
-    # Keep a copy where internal newlines are marked so csv parsing doesn't join them mistakenly
     single_line = rec.replace('\n', ' <NL> ')
-    # try CSV parse (handles quoted fields) as first attempt
     parsed = None
     try:
         rdr = csv.reader([single_line])
@@ -108,19 +92,14 @@ for rec in records:
     sender = ''
 
     if parsed and len(parsed) >= 3:
-        # heuristic mapping
-        # find index of first email-like field
         email_idx = next((i for i,v in enumerate(parsed) if email_re.search(v)), None)
         date_idx = next((i for i,v in enumerate(parsed) if date_re.search(v)), None)
 
-        # subject: usually first element
         subject = parsed[0].strip()
-        # sender and date if found
         if email_idx is not None:
             sender = parsed[email_idx].strip()
         if date_idx is not None:
             date = parsed[date_idx].strip()
-        # body: everything between subject and the earliest of (date_idx, email_idx) or the remaining fields
         stop_idx = None
         for idx in (date_idx, email_idx):
             if idx is not None:
@@ -133,13 +112,12 @@ for rec in records:
         body = ' '.join([c.strip() for c in candidate if c.strip()])
         body = body.replace(' <NL> ', '\n')
     else:
-        # fallback: extract date+email using regex at end
+    
         m = date_email_re.search(rec)
         if m:
             date = m.group(1).strip()
             sender = m.group(2).strip()
             prefix = rec[:m.start()].strip()
-            # try split prefix on first comma
             if ',' in prefix:
                 first_comma = prefix.find(',')
                 subject = prefix[:first_comma].strip().strip('" ')
@@ -150,11 +128,9 @@ for rec in records:
                 body = parts[1].strip() if len(parts) > 1 else ''
                 body = body.replace(' <NL> ', '\n')
         else:
-            # last resort: whole thing becomes body
             subject = ''
             body = rec.replace(' <NL> ', '\n')
 
-    # Final cleanup
     subject = subject.replace('"', '').strip()
     body = body.strip()
     date = date.strip()
@@ -170,7 +146,6 @@ for rec in records:
         'from': sender
     })
 
-# Write cleaned CSV
 OUT.parent.mkdir(parents=True, exist_ok=True)
 with OUT.open('w', encoding='utf-8', newline='') as f:
     writer = csv.DictWriter(f, fieldnames=['subject','body','date','from'])
