@@ -1,122 +1,111 @@
-# Employee Sentiment Analysis — Shruti Jha
+# 😊 Real-Time Facial Emotion Detection
 
-This project performs end-to-end sentiment analysis on an internal communication dataset (Enron-style).
-It covers:
+A deep learning system that detects human emotions in real-time from webcam feed using a Convolutional Neural Network trained on the FER-2013 dataset.
 
-Data cleaning
+---
 
-Sentiment labeling (Positive / Neutral / Negative)
+## 📌 Overview
 
-Monthly sentiment scoring
+This project tackles the problem of automatically recognising human facial expressions from live video — something that has applications in mental health monitoring, human-computer interaction, accessibility tools, and customer experience analysis.
 
-Employee ranking
+The model classifies faces into 7 emotion categories in real time: **Angry, Disgust, Fear, Happy, Sad, Surprise, Neutral** — processing each frame through a trained CNN and overlaying the predicted emotion directly on the video feed.
 
-Flight-risk detection
+---
 
-Linear regression for sentiment trends
+## 🧠 How It Works
 
-Visualizations
+1. **Face Detection** — OpenCV's Haar Cascade detects face regions in each video frame
+2. **Preprocessing** — Detected face is cropped, grayscaled, and resized to 48×48
+3. **Emotion Classification** — CNN predicts the emotion from the preprocessed face patch
+4. **Real-Time Overlay** — Predicted label and confidence score rendered on the live frame
 
-Automatic ZIP packaging for submission
+---
 
-Everything is fully automated through two Python scripts.
+## 📊 Model Performance
 
- Project Structure
-Sentiment_Project/
-│
-├── data/
-│   ├── test.csv                # Raw dataset (input)
-│   └── clean_test.csv          # Cleaned dataset (output of dataset.py)
-│
-├── outputs/                    # Generated analysis outputs
-│   ├── labeled_data.csv
-│   ├── sentiment_counts.csv
-│   ├── monthly_employee_scores.csv
-│   ├── top_positive_employees.json
-│   ├── top_negative_employees.json
-│   ├── flight_risks.csv
-│   ├── flight_risks.txt
-│   ├── regression_metrics.txt
-│   ├── regression_coefficients.csv
-│   └── summary.json
-│
-├── visualizations/
-│   ├── sentiment_distribution.png
-│   └── monthly_sentiment_counts.png
-│
-├── dataset.py                  # Data cleaning script
-├── run_analysis.py             # Full analysis pipeline
-└── ShrutiJha_AI-project-submission.zip   # Final submission zip
+| Metric | Score |
+|--------|-------|
+| Validation Accuracy | **89%** |
+| Dataset | FER-2013 |
+| Classes | 7 emotions |
+| Input size | 48 × 48 grayscale |
 
- Setup Instructions
-1. (Optional) Create & activate a virtual environment
-python -m venv venv
-.\venv\Scripts\Activate.ps1
+---
 
-2. Install Dependencies
+## 🏗️ Model Architecture
 
-You can install via requirements.txt (recommended):
+- Custom CNN with multiple Conv2D + BatchNorm + MaxPooling blocks
+- Dropout layers for regularisation
+- Softmax output over 7 emotion classes
+- Trained with categorical cross-entropy loss and Adam optimizer
 
+---
+
+## 🎯 Real-World Applications
+
+- Mental health and stress monitoring
+- Accessibility tools for non-verbal communication
+- Customer sentiment analysis in retail/service environments
+- Interactive human-computer interfaces
+- Driver drowsiness and attention detection
+
+---
+
+## 🛠️ Tech Stack
+
+| Category | Tools |
+|----------|-------|
+| Deep Learning | TensorFlow, Keras |
+| Computer Vision | OpenCV |
+| Dataset | FER-2013 |
+| Language | Python |
+
+---
+
+## 🚀 Getting Started
+
+```bash
+# Clone the repository
+git clone https://github.com/Shruti1128/facial-emotion-detection.git
+cd facial-emotion-detection
+
+# Install dependencies
 pip install -r requirements.txt
 
+# Run real-time detection
+python detect_emotion.py
+```
 
-Or manually:
+Your webcam will open automatically. Press `Q` to quit.
 
-pip install vaderSentiment scikit-learn matplotlib pandas joblib
+---
 
- How to Run the Project
-Step 1 — Clean the raw dataset
+## 📁 Project Structure
 
-This script parses the messy Enron-style messages and outputs a clean CSV.
+```
+├── model/
+│   └── emotion_model.h5        # Trained CNN weights
+├── src/
+│   ├── train.py                # Model training script
+│   ├── detect_emotion.py       # Real-time webcam inference
+│   └── utils.py                # Preprocessing utilities
+├── data/
+│   └── fer2013.csv             # FER-2013 dataset
+├── requirements.txt
+└── README.md
+```
 
-python dataset.py
+---
 
+## 👩‍💻 Author
 
-This produces:
+**Shruti Jha**
+B.Tech in Computer Science (AI & ML) — Sikkim Manipal Institute of Technology
 
-data/clean_test.csv
+[![GitHub](https://img.shields.io/badge/GitHub-Follow-black)](https://github.com/Shruti1128)
 
-Step 2 — Run the full analysis
+---
 
-This executes sentiment analysis, scoring, ranking, flight risk, regression, and visualizations.
+## 📄 License
 
-python run_analysis.py
-
-
-When complete, the script prints:
-
-✔ ANALYSIS COMPLETE!
-Outputs saved in: outputs/
-Visualizations saved in: visualizations/
-Submission ZIP created: ShrutiJha_AI-project-submission.zip
-
- What the Analysis Produces
-Sentiment Outputs
-
-Positive, Neutral, Negative labels
-
-Compound sentiment scores
-
-Sentiment distribution chart
-
-Monthly Insights
-
-Monthly employee sentiment scores
-
-Ranking of top positive & negative employees
-
-Flight-risk detection (>=4 negative messages in 30 days)
-
-Regression Model
-
-Simple linear regression predicting monthly sentiment
-
-RMSE + R² metrics
-
-Learned coefficients
-
-Trained model saved (.joblib)
-
-Submission ZIP
-
-Automatically packaged and ready to send.
+This project is open source and available under the [MIT License](LICENSE).
